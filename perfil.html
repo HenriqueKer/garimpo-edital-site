@@ -19,8 +19,8 @@ input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px sol
  <button class="btn">Salvar</button>
 </form>
 <p id="msg"></p>
-<p><a href="/">Voltar ao site</a></p>
-<script src="/config.js"></script>
+<p><a href="./">Voltar ao site</a></p>
+<script src="config.js"></script>
 <script>
 const t = new URLSearchParams(location.search).get('t');
 const H = { apikey: CONFIG.anonKey, Authorization: `Bearer ${CONFIG.anonKey}`, 'Content-Type': 'application/json' };
