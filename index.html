@@ -5,142 +5,299 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Garimpo Edital — licitações do seu nicho no seu e-mail, todo dia</title>
 <meta name="description" content="Receba toda manhã as licitações abertas do seu ramo, de todo o Brasil, direto do PNCP. Filtro por palavra-chave, estado e valor. Teste grátis por 14 dias.">
-<style>
-:root{--blue:#1d4ed8;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--green:#047857}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line)}header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:800;color:var(--blue);font-size:19px;text-decoration:none}
-.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;border:0;font-size:15px;cursor:pointer}
-.btn:hover{background:#1e40af}.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
-.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.hero h1{font-size:42px;line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}.hero p.lead{font-size:18px;color:var(--muted);margin:0 0 24px}
-.pill{display:inline-block;background:#eff6ff;color:var(--blue);font-weight:600;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:16px}
-.mock{border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:16px;background:#fff;font-size:14px}
-.mock .sub{font-weight:700;margin-bottom:10px}.card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px}
-.card .dl{font-size:12px;font-weight:700}.card .ob{font-weight:600;margin:4px 0}.card .meta{color:var(--muted);font-size:13px}
-.red{color:#dc2626}.amber{color:#d97706}.grn{color:#059669}
-section{padding:56px 0}section.alt{background:var(--bg)}h2{font-size:30px;margin:0 0 12px;letter-spacing:-.01em}.sub2{color:var(--muted);margin:0 0 32px;font-size:17px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
-.box h3{margin:0 0 6px;font-size:18px}.box p{margin:0;color:var(--muted)}
-.num{font-size:34px;font-weight:800;color:var(--blue)}
-.price{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:760px}
-.price .box.hl{border:2px solid var(--blue)}.price .v{font-size:36px;font-weight:800}.price ul{padding-left:18px;color:var(--muted)}
-form{display:grid;gap:14px;max-width:640px}label{font-weight:600;font-size:14px}
-input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-family:inherit}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hint{font-size:13px;color:var(--muted);font-weight:400}
-.ufs{display:flex;flex-wrap:wrap;gap:6px}.ufs label{font-weight:500;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;cursor:pointer}
-.ufs input{width:auto;margin-right:4px}
-#ok{display:none;background:#ecfdf5;border:1px solid #a7f3d0;color:var(--green);padding:16px;border-radius:8px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
-details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer}details p{color:var(--muted);margin:8px 0 0}
-@media(max-width:820px){.hero,.grid3,.price,.row{grid-template-columns:1fr}.hero h1{font-size:32px}}
-</style>
+<meta name="theme-color" content="#0b1220">
+<meta property="og:title" content="Garimpo Edital — as licitações do seu ramo, toda manhã no seu e-mail">
+<meta property="og:description" content="Lemos as ~5 mil compras públicas publicadas por dia no PNCP, item por item, e mandamos só as que servem para você. 14 dias grátis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://garimpoedital.com.br/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#">⛏️ Garimpo Edital</a><a class="btn" href="#cadastro">Testar grátis</a></div></header>
 
-<div class="wrap hero">
- <div>
-  <span class="pill">Dados oficiais do PNCP · todo o Brasil</span>
-  <h1>As licitações do seu ramo chegam no seu e-mail. Toda manhã.</h1>
-  <p class="lead">Prefeituras, estados e órgãos federais publicam cerca de <b>5 mil compras por dia</b>. Nós lemos todas, inclusive item por item, e mandamos só as que servem para você — antes do prazo acabar.</p>
-  <a class="btn" href="#cadastro">Começar teste grátis de 14 dias</a>
-  <p class="hint" style="margin-top:10px">Sem cartão de crédito. Cancele quando quiser.</p>
- </div>
- <div class="mock" aria-label="Exemplo real do e-mail diário">
-  <div class="hint" style="margin-bottom:6px">Exemplo real · licitações publicadas em 01/12/2026</div>
-  <div class="sub">⛏️ 86 novas licitações de uniformes e EPI · 01/12</div>
-  <div class="card"><div class="dl red">⏰ Encerra em 2 dias · 04/12 às 23:59</div><div class="ob">Confecção de camisas uniformes para identificação visual</div><div class="meta"><b>R$ 8.882</b> · Dispensa · Olinda/PE</div></div>
-  <div class="card"><div class="dl amber">⏰ Encerra em 6 dias · 09/12 às 08:00</div><div class="ob">Aquisição de fardamento completo para merendeiras das escolas da rede de ensino</div><div class="meta"><b>R$ 24.581</b> · Dispensa · Redenção/CE</div></div>
-  <div class="card"><div class="dl grn">⏰ Encerra em 12 dias · 15/12 às 08:30</div><div class="ob">Registro de preços para aquisição de uniformes escolares</div><div class="meta"><b>R$ 7.530.238</b> · Pregão eletrônico · Trindade/GO</div></div>
+<header class="hdr" id="hdr"><div class="wrap">
+  <a class="brand" href="#top"><img src="favicon.svg" alt="">Garimpo Edital</a>
+  <nav class="nav">
+    <a class="l" href="#como-chega">O e-mail</a>
+    <a class="l" href="#como-funciona">Como funciona</a>
+    <a class="l" href="#planos">Planos</a>
+    <a class="btn sm" href="#cadastro">Testar grátis</a>
+  </nav>
+</div></header>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="eyebrow rv"><span class="dot"></span>Dados oficiais do PNCP · todo o Brasil</div>
+   <h1 class="rv" style="--d:.08s">Licitações de<br><span class="rot" id="rot" aria-live="polite">uniformes</span><br>garimpadas para você toda manhã.</h1>
+   <p class="lead rv" style="--d:.16s">Prefeituras, estados e órgãos federais publicam <b>cerca de 5 mil compras por dia</b>. Nós lemos todas — inclusive item por item — e mandamos só as do seu ramo, <b>antes do prazo acabar</b>.</p>
+   <div class="cta rv" style="--d:.24s">
+    <a class="btn" href="#cadastro">Começar 14 dias grátis <span class="arr">→</span></a>
+    <a class="btn ghost" href="#como-chega">Ver um e-mail real</a>
+   </div>
+   <div class="fine rv" style="--d:.32s"><span>Sem cartão de crédito</span><span>Cancele com 1 clique</span><span>Pronto em 3 minutos</span></div>
+  </div>
+
+  <div class="sieve rv" style="--d:.2s" aria-label="Demonstração: licitações reais passando pelo filtro">
+   <div class="flecks" id="flecks" aria-hidden="true"></div>
+   <div class="sv-top"><span class="live"><i></i>PNCP · publicadas em 01/12/2026</span><span><b>4.913</b> analisadas</span></div>
+   <div class="feed"><div class="track" id="track"></div></div>
+   <div class="sv-bot"><div class="n" id="svn">51</div><div class="t">licitações de <b id="svk">uniformes</b> abertas nesse dia<br>somando <b id="svv">R$ 36 milhões</b> em valor estimado</div></div>
+  </div>
  </div>
 </div>
 
-<section class="alt"><div class="wrap">
- <h2>Por que empresas perdem licitações que poderiam ganhar</h2>
- <p class="sub2">Não é falta de preço. É não ficar sabendo a tempo.</p>
- <div class="grid3">
-  <div class="box"><div class="num">R$ 1 tri</div><h3>em compras públicas por ano</h3><p>Valor homologado no PNCP em 2025. Micro e pequenas empresas levaram cerca de R$ 275 bilhões.</p></div>
-  <div class="box"><div class="num">~5 mil</div><h3>novas compras por dia</h3><p>Pregões, dispensas, concorrências e credenciamentos de mais de 5 mil municípios. Impossível acompanhar na mão.</p></div>
-  <div class="box"><div class="num">Item a item</div><h3>não só o título</h3><p>"Materiais diversos" pode esconder exatamente o seu produto. Lemos cada item do edital para não deixar passar.</p></div>
+<!-- ============ STATS ============ -->
+<section class="stats"><div class="wrap">
+ <div class="grid rv">
+  <div class="stat"><div class="n"><span data-count="4913">4.913</span></div><h3>licitações publicadas num único dia</h3><p>Só em 01/12/2026. Pregões, dispensas, concorrências e credenciamentos.</p></div>
+  <div class="stat"><div class="n">R$ 1<small>tri</small></div><h3>em compras públicas por ano</h3><p>Valor homologado no PNCP em 2025. Micro e pequenas empresas levaram cerca de R$ 275 bilhões.</p></div>
+  <div class="stat"><div class="n">Item a item</div><h3>não só o título</h3><p>"Materiais diversos" pode esconder o seu produto. Lemos cada item do edital para não deixar passar.</p></div>
  </div>
 </div></section>
 
-<section><div class="wrap">
- <h2>Como funciona</h2>
- <p class="sub2">Três minutos para configurar. Depois, é só abrir o e-mail.</p>
- <div class="grid3">
-  <div class="box"><h3>1. Diga o que você vende</h3><p>Palavras como "pneu", "uniforme escolar", "software de gestão". Escolha estados e faixa de valor.</p></div>
-  <div class="box"><h3>2. A gente varre tudo, todo dia</h3><p>Todas as licitações publicadas no PNCP no dia anterior, só as que ainda estão abertas, sem duplicadas.</p></div>
-  <div class="box"><h3>3. Você recebe às 7h</h3><p>Ordenadas por prazo, com valor, cidade, itens encontrados e link direto para o edital.</p></div>
+<!-- ============ EMAIL PREVIEW ============ -->
+<section id="como-chega"><div class="wrap split">
+ <div>
+  <div class="kicker rv">O e-mail das 7h</div>
+  <h2 class="h2 rv">Só o que importa, já na ordem certa.</h2>
+  <p class="sub rv" style="margin-bottom:0">Nada de entrar em portal por portal. Você abre o e-mail, vê o que vale a pena e clica direto no edital oficial.</p>
+  <ul class="ticks">
+   <li class="rv"><div class="ic">⏰</div><div><b>Ordenado pelo prazo</b><span>Vermelho encerra em até 3 dias, amarelo em até 7. Nada de descobrir tarde demais.</span></div></li>
+   <li class="rv" style="--d:.08s"><div class="ic">🔎</div><div><b>Mostra o item que bateu</b><span>Você vê exatamente qual linha do edital tem a ver com você, com quantidade e unidade.</span></div></li>
+   <li class="rv" style="--d:.16s"><div class="ic">🏷️</div><div><b>Valor, cidade e modalidade</b><span>E o selo "Exclusiva ME/EPP" quando a disputa é só para pequenas empresas.</span></div></li>
+   <li class="rv" style="--d:.24s"><div class="ic">🧹</div><div><b>Sem repetição</b><span>Mesma licitação publicada duas vezes? Chega uma só. E nunca o mesmo edital em dois dias.</span></div></li>
+  </ul>
+ </div>
+ <div class="mail rv" style="--d:.1s" aria-label="Exemplo real do e-mail diário">
+  <div class="mail-bar"><i></i><i></i><i></i></div>
+  <div class="mail-head">
+   <div class="from"><b>Garimpo Edital</b> &lt;alertas@garimpoedital.com.br&gt; · 07:08</div>
+   <div class="subj">⛏️ 86 novas licitações de uniformes e EPI · 01/12</div>
+  </div>
+  <div class="mail-body">
+   <div class="mcard rv" style="--d:.25s"><span class="dl r">⏰ Encerra em 2 dias · 04/12 às 23:59</span><div class="ob">Confecção de camisas uniformes para identificação visual</div><div class="meta"><b>R$ 8.882</b> · Dispensa · Olinda/PE</div><span class="lk">Ver edital no PNCP →</span></div>
+   <div class="mcard rv" style="--d:.4s"><span class="dl a">⏰ Encerra em 6 dias · 09/12 às 08:00</span><div class="ob">Aquisição de fardamento completo para merendeiras das escolas da rede de ensino</div><div class="meta"><b>R$ 24.581</b> · Dispensa · Redenção/CE<span class="chip">Exclusiva ME/EPP</span></div><span class="lk">Ver edital no PNCP →</span></div>
+   <div class="mcard rv" style="--d:.55s"><span class="dl g">⏰ Encerra em 12 dias · 15/12 às 08:30</span><div class="ob">Registro de preços para aquisição de uniformes escolares</div><div class="meta"><b>R$ 7.530.238</b> · Pregão eletrônico · Trindade/GO</div><span class="lk">Ver edital no PNCP →</span></div>
+  </div>
  </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
- <h2>Planos</h2>
- <p class="sub2">Comece grátis. Uma única licitação ganha paga anos de assinatura.</p>
- <div class="price">
-  <div class="box"><h3>Essencial</h3><div class="v">R$ 97<span style="font-size:16px;font-weight:500">/mês</span></div>
-   <ul><li>1 perfil de busca</li><li>Até 10 palavras-chave</li><li>Até 3 estados</li><li>E-mail diário às 7h</li></ul><a class="btn ghost" href="#cadastro">Testar grátis</a></div>
-  <div class="box hl"><h3>Profissional</h3><div class="v">R$ 197<span style="font-size:16px;font-weight:500">/mês</span></div>
-   <ul><li>3 perfis de busca (ex.: por vendedor ou linha de produto)</li><li>Palavras-chave ilimitadas</li><li>Brasil inteiro</li><li>Busca dentro dos itens do edital</li></ul><a class="btn" href="#cadastro">Testar grátis</a></div>
+<!-- ============ HOW ============ -->
+<section class="alt" id="como-funciona"><div class="wrap">
+ <div class="kicker rv">Como funciona</div>
+ <h2 class="h2 rv">Três minutos para configurar. Depois, é só abrir o e-mail.</h2>
+ <p class="sub rv">Um robô faz todo dia o trabalho que levaria horas: ler cada compra pública do país e separar as suas.</p>
+ <div class="steps" id="steps">
+  <div class="step rv"><div class="k">1</div><h3>Diga o que você vende</h3><p>Palavras como <code>pneu</code>, <code>uniforme escolar</code> ou <code>software de gestão</code>. Escolha estados e um valor mínimo, se quiser.</p></div>
+  <div class="step rv" style="--d:.15s"><div class="k">2</div><h3>A gente garimpa tudo</h3><p>Toda madrugada lemos o que foi publicado no PNCP no dia anterior — só o que ainda aceita proposta, sem duplicadas.</p></div>
+  <div class="step rv" style="--d:.3s"><div class="k">3</div><h3>Você recebe às 7h</h3><p>Ordenado por prazo, com valor, cidade, itens encontrados e o link direto para o edital oficial.</p></div>
  </div>
 </div></section>
 
-<section id="cadastro"><div class="wrap">
- <h2>Teste grátis por 14 dias</h2>
- <p class="sub2">Amanhã cedo você já recebe o primeiro e-mail.</p>
- <form id="f">
-  <div class="row">
-   <div><label for="name">Seu nome</label><input id="name" name="name" required autocomplete="name"></div>
-   <div><label for="email">E-mail para receber os alertas</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+<!-- ============ PLANS ============ -->
+<section id="planos"><div class="wrap">
+ <div class="kicker rv">Planos</div>
+ <h2 class="h2 rv">Uma licitação ganha paga anos de assinatura.</h2>
+ <p class="sub rv">Comece com 14 dias grátis. Depois, Pix, boleto ou cartão.</p>
+ <div class="plans">
+  <div class="plan rv">
+   <h3>Essencial</h3><p class="d">Para quem vende uma linha de produtos.</p>
+   <div class="p">R$ 97<small>/mês</small></div>
+   <ul><li>1 perfil de busca</li><li>Até 10 palavras-chave</li><li>Até 3 estados</li><li>E-mail diário às 7h</li></ul>
+   <a class="btn dark" href="#cadastro">Testar grátis</a>
   </div>
-  <div class="row">
-   <div><label for="company">Empresa <span class="hint">(opcional)</span></label><input id="company" name="company" autocomplete="organization"></div>
-   <div><label for="whatsapp">WhatsApp <span class="hint">(opcional)</span></label><input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel"></div>
+  <div class="plan pro rv" style="--d:.12s">
+   <span class="badge">Recomendado</span>
+   <h3>Profissional</h3><p class="d">Para quem disputa em vários estados.</p>
+   <div class="p">R$ 197<small>/mês</small></div>
+   <ul><li>3 perfis de busca (por vendedor ou linha)</li><li>Palavras-chave ilimitadas</li><li>Brasil inteiro</li><li>Busca dentro dos itens do edital</li></ul>
+   <a class="btn" href="#cadastro">Testar grátis <span class="arr">→</span></a>
   </div>
-  <div><label for="keywords">O que você vende? <span class="hint">Separe por vírgula. Ex.: pneu, câmara de ar, óleo lubrificante</span></label>
-   <textarea id="keywords" name="keywords" rows="2" required></textarea></div>
-  <div><label>Estados <span class="hint">(deixe tudo desmarcado para o Brasil inteiro)</span></label><div class="ufs" id="ufs"></div></div>
-  <div class="row">
-   <div><label for="minValue">Valor mínimo <span class="hint">(opcional, R$)</span></label><input id="minValue" name="minValue" inputmode="numeric" placeholder="ex.: 10000"></div>
-   <div><label for="plan">Plano de interesse</label><select id="plan" name="plan"><option value="essencial">Essencial — R$ 97/mês</option><option value="profissional" selected>Profissional — R$ 197/mês</option></select></div>
-  </div>
-  <label style="font-weight:400;font-size:13px;color:var(--muted)"><input type="checkbox" required style="width:auto"> Concordo em receber os alertas por e-mail e com o tratamento dos meus dados para esse fim (LGPD). Posso cancelar a qualquer momento.</label>
-  <button class="btn" type="submit">Quero receber as licitações</button>
-  <div id="ok">✅ Pronto! Amanhã às 7h você recebe o primeiro garimpo de licitações. Confira também a caixa de promoções/spam e marque como "não é spam".</div>
-  <div id="err" class="hint red" style="display:none"></div>
- </form>
+ </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
- <h2>Perguntas frequentes</h2>
- <details><summary>De onde vêm os dados?</summary><p>Do PNCP – Portal Nacional de Contratações Públicas, onde todos os órgãos federais, estaduais e municipais são obrigados a publicar suas compras pela Lei 14.133/2021.</p></details>
- <details><summary>Vocês participam da licitação por mim?</summary><p>Não. Nós encontramos as oportunidades e mandamos o link do edital oficial. A proposta é feita por você, no sistema indicado no edital.</p></details>
- <details><summary>Preciso pagar para testar?</summary><p>Não. Os 14 primeiros dias são grátis e sem cartão. Se gostar, você escolhe o plano e paga por Pix, boleto ou cartão.</p></details>
- <details><summary>Posso mudar as palavras-chave depois?</summary><p>Sim, quantas vezes quiser, pelo link no rodapé de cada e-mail.</p></details>
+<!-- ============ SIGNUP ============ -->
+<section class="signup" id="cadastro"><div class="wrap">
+ <div>
+  <div class="kicker rv" style="color:var(--gold)">Teste grátis</div>
+  <h2 class="h2 rv">Amanhã cedo, o primeiro garimpo já está no seu e-mail.</h2>
+  <p class="sub rv">14 dias completos, sem cartão. Se não fizer sentido, é só ignorar — ou cancelar com um clique.</p>
+  <div class="guar rv"><div>Dados oficiais e públicos do PNCP</div><div>Altere as palavras-chave quando quiser</div><div>Seus dados nunca são vendidos (LGPD)</div></div>
+ </div>
+ <div class="formcard rv" style="--d:.1s">
+  <form id="f" novalidate>
+   <div class="two">
+    <div class="fld"><label for="name">Seu nome</label><input id="name" name="name" required autocomplete="name"></div>
+    <div class="fld"><label for="email">E-mail para os alertas</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+   </div>
+   <div class="two">
+    <div class="fld"><label for="company">Empresa <span class="hint">(opcional)</span></label><input id="company" name="company" autocomplete="organization"></div>
+    <div class="fld"><label for="whatsapp">WhatsApp <span class="hint">(opcional)</span></label><input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel"></div>
+   </div>
+   <div class="fld"><label for="keywords">O que você vende? <span class="hint">separe por vírgula</span></label>
+    <textarea id="keywords" name="keywords" rows="2" required placeholder="ex.: pneu, câmara de ar, óleo lubrificante"></textarea></div>
+   <div><span class="lbl">Estados</span><div class="ufs" id="ufs"></div><div class="uf-note" id="ufn">Nenhum marcado = <b>Brasil inteiro</b></div></div>
+   <div class="two">
+    <div class="fld"><label for="minValue">Valor mínimo <span class="hint">(opcional, R$)</span></label><input id="minValue" name="minValue" inputmode="numeric" placeholder="ex.: 10.000"></div>
+    <div class="fld"><label for="plan">Plano de interesse</label><select id="plan" name="plan"><option value="essencial">Essencial — R$ 97/mês</option><option value="profissional" selected>Profissional — R$ 197/mês</option></select></div>
+   </div>
+   <label class="consent"><input type="checkbox" id="lgpd" required><span>Concordo em receber os alertas por e-mail e com o tratamento dos meus dados para esse fim (LGPD). Posso cancelar a qualquer momento.</span></label>
+   <div class="err" id="err"></div>
+   <button class="btn" type="submit"><span class="spin"></span><span class="bt">Quero receber as licitações</span> <span class="arr">→</span></button>
+  </form>
+  <div class="ok" id="ok">
+   <svg viewBox="0 0 72 72" fill="none"><circle cx="36" cy="36" r="30" stroke="#0f9d6b" stroke-width="4"/><path d="M23 37l9 9 17-18" stroke="#0f9d6b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h3>Pronto! Seu garimpo começou.</h3>
+   <p>Amanhã por volta das 7h chega o primeiro e-mail. Se não aparecer, confira a aba Promoções ou o spam e marque como "não é spam".</p>
+  </div>
+ </div>
 </div></section>
 
-<footer><div class="wrap">Garimpo Edital · Dados públicos do PNCP · Não somos vinculados ao Governo Federal.</div></footer>
+<!-- ============ FAQ ============ -->
+<section id="faq"><div class="wrap">
+ <div class="kicker rv">Dúvidas</div>
+ <h2 class="h2 rv" style="margin-bottom:28px">Perguntas frequentes</h2>
+ <div class="faq rv">
+  <details><summary>De onde vêm os dados?<span class="pm"></span></summary><p>Do PNCP – Portal Nacional de Contratações Públicas, onde órgãos federais, estaduais e municipais são obrigados a publicar suas compras pela Lei 14.133/2021.</p></details>
+  <details><summary>Vocês participam da licitação por mim?<span class="pm"></span></summary><p>Não. Nós encontramos as oportunidades e mandamos o link do edital oficial. A proposta é feita por você, no sistema indicado no edital.</p></details>
+  <details><summary>Preciso pagar para testar?<span class="pm"></span></summary><p>Não. Os 14 primeiros dias são grátis e sem cartão. Se gostar, você escolhe o plano e paga por Pix, boleto ou cartão.</p></details>
+  <details><summary>Como vocês acham as licitações certas?<span class="pm"></span></summary><p>Procuramos suas palavras no objeto da licitação e no nome de cada item do edital, ignorando acentos e aceitando plural ("pneu" encontra "pneus", mas não "pneumático"). Você também pode excluir termos que não quer ver.</p></details>
+  <details><summary>Posso mudar as palavras-chave depois?<span class="pm"></span></summary><p>Sim, quantas vezes quiser, pelo link "Alterar perfil" no rodapé de cada e-mail.</p></details>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <a class="brand" href="#top"><img src="favicon.svg" alt="">Garimpo Edital</a>
+ <div>Dados públicos do PNCP · Não somos vinculados ao Governo Federal.</div>
+</div></footer>
 
 <script src="config.js"></script>
 <script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BRL = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+
+/* header */
+const hdr = $('#hdr');
+const onScroll = () => hdr.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* reveal + counters */
+const countUp = (el) => {
+  const to = Number(el.dataset.count), t0 = performance.now(), dur = 1400;
+  const tick = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(to * e).toLocaleString('pt-BR'); if (p < 1) requestAnimationFrame(tick); };
+  reduce ? (el.textContent = to.toLocaleString('pt-BR')) : requestAnimationFrame(tick);
+};
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  $$('[data-count]', e.target).forEach(countUp);
+  io.unobserve(e.target);
+}), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+$$('.rv, #steps').forEach((el) => io.observe(el));
+
+/* the sieve: real tenders published on PNCP on 01/12/2026 */
+const FEED = [
+  ['Aquisição de uniformes para os agentes de trânsito', 'Pelotas/RS', 519568, 'uniformes'],
+  ['Aquisição de baterias seladas', 'Londrina/PR', 10498],
+  ['Aquisição de pneus novos para manutenção da frota', 'Santo Antônio do Jardim/SP', 152302, 'pneus'],
+  ['Aquisição de materiais de laboratório', 'São Carlos/SP', 28719],
+  ['Aquisição de medicamentos psicotrópicos para o HFA', 'Brasília/DF', 2759990, 'medicamentos'],
+  ['Aquisição de gêneros alimentícios para o exercício de 2027', 'Divinópolis do Tocantins/TO', 380094, 'alimentos'],
+  ['Locação de banheiros químicos', 'Pinto Bandeira/RS', 30000],
+  ['Contratação de subscrição de licenças de software', 'Brasília/DF', 62569, 'software'],
+  ['Aquisição de Equipamentos de Proteção Individual', 'Recife/PE', 231218],
+  ['Aquisição de uniformes (camiseta polo, camisa social e colete)', 'Campo Grande/MS', 8950, 'uniformes'],
+  ['Peças e mão de obra para manutenção de veículo', 'Luziânia/GO', 4113],
+  ['Aquisição de gêneros alimentícios estocáveis', 'Americana/SP', 1334, 'alimentos'],
+  ['Vigilância armada – sede da PRF', 'Contagem/MG', 1984649],
+  ['Compra de pneus e equipamentos para o câmpus', 'Pelotas/RS', 34033, 'pneus'],
+  ['Aquisição de utensílios de cozinha para as secretarias', 'Três Corações/MG', 199313],
+  ['Aquisição emergencial de medicamento dupilumabe 200 mg', 'Matinhos/PR', 26815, 'medicamentos'],
+  ['Pavimentação asfáltica a frio', 'Vista Gaúcha/RS', 610031],
+  ['Confecção de camisas uniformes para identificação visual', 'Olinda/PE', 8882, 'uniformes'],
+  ['Materiais médico-hospitalares – registro de preços', 'Prudentópolis/PR', 26250],
+  ['Aquisição de gêneros alimentícios', 'Bofete/SP', 725, 'alimentos'],
+  ['Mesas em L com gavetas para a Secretaria de Saúde', 'Perolândia/GO', 10807],
+  ['Equipamento de TIC – telefonia', 'Rio Grande/RS', 43666],
+  ['Aquisição de fardamento completo para merendeiras', 'Redenção/CE', 24581, 'uniformes'],
+  ['Agendas para uso dos professores', 'Nova Pádua/RS', 7160],
+  ['Locação de brinquedos infláveis', 'Primeiro de Maio/PR', 14150],
+  ['Aquisição de sacos plásticos', 'Porto Velho/RO', 2879],
+];
+const WORDS = [
+  { w: 'uniformes', k: 'uniformes', n: 51, v: 36 },
+  { w: 'pneus', k: 'pneus', n: 67, v: 114 },
+  { w: 'medicamentos', k: 'medicamentos', n: 113, v: 182 },
+  { w: 'alimentos', k: 'alimentos', n: 142, v: 190 },
+  { w: 'software', k: 'software', n: 76, v: 106 },
+];
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rowHtml = ([o, c, v, k]) => `<div class="row" data-k="${k || ''}"><span class="o">${esc(o)}</span><span class="v">${BRL(v)}</span><span class="c">${esc(c)}<span class="tag">✦ ${k || ''}</span></span></div>`;
+$('#track').innerHTML = FEED.map(rowHtml).join('') + FEED.map(rowHtml).join('');
+const rows = $$('#track .row');
+
+let svnRaf;
+const setActive = (W) => {
+  rows.forEach((r) => r.classList.toggle('hit', r.dataset.k === W.k));
+  $('#svk').textContent = W.w; $('#svv').textContent = `R$ ${W.v} milhões`;
+  cancelAnimationFrame(svnRaf);
+  const el = $('#svn'), t0 = performance.now();
+  const tick = (t) => { const p = Math.min(1, (t - t0) / 700); el.textContent = Math.round(W.n * (1 - Math.pow(1 - p, 3))); if (p < 1) svnRaf = requestAnimationFrame(tick); };
+  reduce ? (el.textContent = W.n) : (svnRaf = requestAnimationFrame(tick));
+};
+setActive(WORDS[0]);
+
+/* typewriter */
+const rot = $('#rot');
+if (!reduce) {
+  let i = 0;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  (async function loop() {
+    for (;;) {
+      await sleep(3200);
+      for (let s = rot.textContent; s.length; s = s.slice(0, -1)) { rot.textContent = s.slice(0, -1); await sleep(38); }
+      i = (i + 1) % WORDS.length; const W = WORDS[i];
+      setActive(W);
+      for (let j = 1; j <= W.w.length; j++) { rot.textContent = W.w.slice(0, j); await sleep(75); }
+    }
+  })();
+  /* gold flecks rising from the pan */
+  $('#flecks').innerHTML = Array.from({ length: 12 }, () =>
+    `<i style="left:${8 + Math.random() * 84}%;bottom:${10 + Math.random() * 20}%;animation-delay:${(Math.random() * 7).toFixed(2)}s;animation-duration:${(5 + Math.random() * 4).toFixed(2)}s"></i>`).join('');
+}
+
+/* signup form */
 const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
-document.getElementById('ufs').innerHTML = UFS.map(u => `<label><input type="checkbox" name="uf" value="${u}">${u}</label>`).join('');
-document.getElementById('f').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const f = e.target, err = document.getElementById('err');
+$('#ufs').innerHTML = UFS.map((u) => `<label><input type="checkbox" name="uf" value="${u}"><span>${u}</span></label>`).join('');
+const ufNote = () => { const n = $$('#ufs input:checked').length;
+  $('#ufn').innerHTML = n ? `<b>${n} estado${n > 1 ? 's' : ''}</b> selecionado${n > 1 ? 's' : ''}` : 'Nenhum marcado = <b>Brasil inteiro</b>'; };
+$('#ufs').addEventListener('change', ufNote);
+
+const f = $('#f'), err = $('#err'), btn = f.querySelector('button');
+const fail = (m) => { err.textContent = m; err.style.display = 'block'; };
+f.addEventListener('submit', async (e) => {
+  e.preventDefault(); err.style.display = 'none';
   const data = {
     name: f.name.value.trim(), email: f.email.value.trim().toLowerCase(),
     company: f.company.value.trim() || null, whatsapp: f.whatsapp.value.trim() || null,
-    keywords: f.keywords.value.split(/[,;\n]/).map(s => s.trim()).filter(Boolean).slice(0, 50),
-    states: [...f.querySelectorAll('input[name=uf]:checked')].map(i => i.value),
+    keywords: f.keywords.value.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean).slice(0, 50),
+    states: $$('#ufs input:checked').map((i) => i.value),
     min_value: Number(f.minValue.value.replace(/\D/g, '')) || null, plan: f.plan.value,
     source: new URLSearchParams(location.search).get('utm_source') || document.referrer || null,
   };
-  if (!data.keywords.length) { err.textContent = 'Informe pelo menos uma palavra-chave.'; err.style.display = 'block'; return; }
-  f.querySelector('button').disabled = true;
+  if (!data.name) return fail('Informe seu nome.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) return fail('Informe um e-mail válido.');
+  if (!data.keywords.length) return fail('Diga pelo menos uma coisa que você vende.');
+  if (!$('#lgpd').checked) return fail('Para receber os alertas, marque a concordância (LGPD).');
+  btn.disabled = true; btn.classList.add('loading');
   try {
     if (!window.CONFIG?.supabaseUrl) throw new Error('Cadastro ainda não configurado.');
     const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/signups`, {
@@ -149,10 +306,10 @@ document.getElementById('f').addEventListener('submit', async (e) => {
       body: JSON.stringify(data),
     });
     if (!r.ok) throw new Error('Não foi possível concluir o cadastro. Tente de novo em instantes.');
-    document.getElementById('ok').style.display = 'block'; err.style.display = 'none';
-    f.querySelector('button').style.display = 'none';
-  } catch (ex) { err.textContent = ex.message; err.style.display = 'block'; f.querySelector('button').disabled = false; }
+    f.style.display = 'none'; $('#ok').classList.add('show');
+  } catch (ex) { fail(ex.message); btn.disabled = false; btn.classList.remove('loading'); }
 });
+})();
 </script>
 </body>
 </html>

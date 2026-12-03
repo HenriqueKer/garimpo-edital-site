@@ -1,26 +1,41 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cancelar e-mails — Garimpo Edital</title><meta name="robots" content="noindex">
-<style>body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:520px;margin:64px auto;padding:0 20px;color:#0f172a;line-height:1.55}
-.btn{background:#dc2626;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer}a{color:#1d4ed8}</style></head>
+<title>Cancelar e-mails — Garimpo Edital</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b1220">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<h1>Cancelar os e-mails do Garimpo Edital</h1>
-<p id="msg">Você deixará de receber as licitações diárias. Pode voltar quando quiser.</p>
-<button class="btn" id="b">Cancelar meus e-mails</button>
-<p><a href="./">Voltar ao site</a></p>
+<main class="page">
+ <div style="width:100%;max-width:520px">
+  <div class="top"><a class="brand" href="./"><img src="favicon.svg" alt="">Garimpo Edital</a></div>
+  <div class="formcard" style="text-align:center">
+   <h1 id="h">Cancelar os e-mails?</h1>
+   <p class="who" id="msg">Você deixará de receber as licitações diárias. Pode voltar quando quiser.</p>
+   <button class="btn danger" id="b" style="width:100%"><span class="spin"></span>Sim, cancelar meus e-mails</button>
+   <p class="hint" style="margin:16px 0 0">Prefere receber menos? <a id="pf" href="#">Ajuste suas palavras-chave</a> em vez de cancelar.</p>
+  </div>
+  <a class="back" href="./">← Voltar ao site</a>
+ </div>
+</main>
 <script src="config.js"></script>
 <script>
 const t = new URLSearchParams(location.search).get('t');
-const msg = document.getElementById('msg'), b = document.getElementById('b');
+const msg = document.getElementById('msg'), b = document.getElementById('b'), h = document.getElementById('h');
+document.getElementById('pf').href = `perfil?t=${encodeURIComponent(t || '')}`;
 if (!t) { msg.textContent = 'Link inválido. Use o link do rodapé do e-mail.'; b.style.display = 'none'; }
 b.onclick = async () => {
-  b.disabled = true;
-  const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/unsubscribe`, { method: 'POST',
-    headers: { apikey: CONFIG.anonKey, Authorization: `Bearer ${CONFIG.anonKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_token: t }) });
-  const ok = r.ok && await r.json();
-  msg.textContent = ok ? '✅ Pronto, você não receberá mais e-mails.' : 'Não encontramos esse cadastro. Ele pode já ter sido cancelado.';
-  b.style.display = 'none';
+  b.disabled = true; b.classList.add('loading');
+  try {
+    const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/unsubscribe`, { method: 'POST',
+      headers: { apikey: CONFIG.anonKey, Authorization: `Bearer ${CONFIG.anonKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: t }) });
+    const ok = r.ok && await r.json();
+    h.textContent = ok ? 'Pronto, e-mails cancelados.' : 'Cadastro não encontrado';
+    msg.textContent = ok ? 'Você não receberá mais as licitações. Obrigado por ter testado o Garimpo Edital.' : 'Ele pode já ter sido cancelado.';
+    b.style.display = 'none';
+  } catch { msg.textContent = 'Sem conexão. Tente de novo.'; b.disabled = false; b.classList.remove('loading'); }
 };
 </script>
 </body></html>

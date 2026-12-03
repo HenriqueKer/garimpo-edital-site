@@ -1,50 +1,67 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meu perfil — Garimpo Edital</title><meta name="robots" content="noindex">
-<style>body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;color:#0f172a;line-height:1.55}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}.hint{font-weight:400;color:#475569;font-size:13px}
-input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-family:inherit}
-.ufs{display:flex;flex-wrap:wrap;gap:6px}.ufs label{font-weight:500;border:1px solid #e2e8f0;border-radius:6px;padding:4px 8px;font-size:13px;margin:0}.ufs input{width:auto}
-.btn{margin-top:18px;background:#1d4ed8;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer}
-#msg{margin-top:12px}</style></head>
+<title>Meu perfil — Garimpo Edital</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b1220">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<h1>Meu perfil de busca</h1>
-<p id="who" class="hint"></p>
-<form id="f" style="display:none">
- <label for="kw">Palavras-chave <span class="hint">separe por vírgula</span></label><textarea id="kw" rows="3" required></textarea>
- <label for="ex">Excluir quando contiver <span class="hint">opcional</span></label><textarea id="ex" rows="2"></textarea>
- <label>Estados <span class="hint">nenhum marcado = Brasil inteiro</span></label><div class="ufs" id="ufs"></div>
- <label for="min">Valor mínimo (R$) <span class="hint">opcional</span></label><input id="min" inputmode="numeric">
- <label for="max">Valor máximo (R$) <span class="hint">opcional</span></label><input id="max" inputmode="numeric">
- <button class="btn">Salvar</button>
-</form>
-<p id="msg"></p>
-<p><a href="./">Voltar ao site</a></p>
+<main class="page">
+ <div style="width:100%;max-width:620px">
+  <div class="top"><a class="brand" href="./"><img src="favicon.svg" alt="">Garimpo Edital</a></div>
+  <div class="formcard">
+   <h1>Meu perfil de busca</h1>
+   <p class="who" id="who">Carregando…</p>
+   <form id="f" style="display:none">
+    <div class="fld"><label for="kw">Palavras-chave <span class="hint">separe por vírgula</span></label><textarea id="kw" rows="3" required></textarea></div>
+    <div class="fld"><label for="ex">Excluir quando contiver <span class="hint">opcional</span></label><textarea id="ex" rows="2" placeholder="ex.: bicicleta, locação"></textarea></div>
+    <div><span class="lbl">Estados</span><div class="ufs" id="ufs"></div><div class="uf-note" id="ufn"></div></div>
+    <div class="two">
+     <div class="fld"><label for="min">Valor mínimo (R$) <span class="hint">opcional</span></label><input id="min" inputmode="numeric"></div>
+     <div class="fld"><label for="max">Valor máximo (R$) <span class="hint">opcional</span></label><input id="max" inputmode="numeric"></div>
+    </div>
+    <button class="btn" type="submit"><span class="spin"></span>Salvar alterações</button>
+   </form>
+   <p class="msg" id="msg"></p>
+  </div>
+  <a class="back" href="./">← Voltar ao site</a>
+ </div>
+</main>
 <script src="config.js"></script>
 <script>
 const t = new URLSearchParams(location.search).get('t');
 const H = { apikey: CONFIG.anonKey, Authorization: `Bearer ${CONFIG.anonKey}`, 'Content-Type': 'application/json' };
 const rpc = (fn, body) => fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/${fn}`, { method: 'POST', headers: H, body: JSON.stringify(body) });
 const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
-const msg = document.getElementById('msg'), f = document.getElementById('f');
+const msg = document.getElementById('msg'), f = document.getElementById('f'), who = document.getElementById('who'), btn = f.querySelector('button');
 const list = (s) => s.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
 const num = (s) => Number(String(s).replace(/\D/g, '')) || null;
+const say = (text, ok) => { msg.textContent = text; msg.style.color = ok ? 'var(--green)' : 'var(--red)'; };
+const ufNote = () => { const n = document.querySelectorAll('#ufs input:checked').length;
+  document.getElementById('ufn').innerHTML = n ? `<b>${n} estado${n > 1 ? 's' : ''}</b> selecionado${n > 1 ? 's' : ''}` : 'Nenhum marcado = <b>Brasil inteiro</b>'; };
 (async () => {
-  if (!t) { msg.textContent = 'Link inválido. Use o link "Alterar perfil" do e-mail.'; return; }
-  const rows = await (await rpc('get_profile', { p_token: t })).json();
-  const p = rows?.[0];
-  if (!p) { msg.textContent = 'Cadastro não encontrado.'; return; }
-  document.getElementById('who').textContent = `${p.name} · ${p.email} · plano ${p.plan} (${p.status === 'trial' ? 'teste até ' + new Date(p.trial_ends_at).toLocaleDateString('pt-BR') : p.status})`;
-  document.getElementById('ufs').innerHTML = UFS.map(u => `<label><input type="checkbox" value="${u}" ${p.states.includes(u) ? 'checked' : ''}>${u}</label>`).join('');
-  f.kw.value = p.keywords.join(', '); f.ex.value = (p.exclude_keywords || []).join(', ');
-  f.min.value = p.min_value ?? ''; f.max.value = p.max_value ?? '';
-  f.style.display = 'block';
+  if (!t) { who.textContent = ''; say('Link inválido. Use o link "Alterar perfil" do e-mail.'); return; }
+  try {
+    const rows = await (await rpc('get_profile', { p_token: t })).json();
+    const p = rows?.[0];
+    if (!p) { who.textContent = ''; say('Cadastro não encontrado.'); return; }
+    who.textContent = `${p.name} · ${p.email} · plano ${p.plan} (${p.status === 'trial' ? 'teste até ' + new Date(p.trial_ends_at).toLocaleDateString('pt-BR') : p.status === 'canceled' ? 'cancelado' : p.status})`;
+    document.getElementById('ufs').innerHTML = UFS.map(u => `<label><input type="checkbox" value="${u}" ${p.states.includes(u) ? 'checked' : ''}><span>${u}</span></label>`).join('');
+    document.getElementById('ufs').addEventListener('change', ufNote); ufNote();
+    f.kw.value = p.keywords.join(', '); f.ex.value = (p.exclude_keywords || []).join(', ');
+    f.min.value = p.min_value ?? ''; f.max.value = p.max_value ?? '';
+    f.style.display = 'grid';
+  } catch { who.textContent = ''; say('Não foi possível carregar. Tente de novo em instantes.'); }
 })();
 f.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const r = await rpc('update_profile', { p_token: t, p_keywords: list(f.kw.value).slice(0, 50), p_exclude: list(f.ex.value),
-    p_states: [...document.querySelectorAll('#ufs input:checked')].map(i => i.value), p_min: num(f.min.value), p_max: num(f.max.value) });
-  msg.textContent = r.ok && await r.json() ? '✅ Perfil atualizado. Vale a partir do próximo e-mail.' : 'Não foi possível salvar. Verifique as palavras-chave (1 a 50).';
+  e.preventDefault(); btn.disabled = true; btn.classList.add('loading'); msg.textContent = '';
+  try {
+    const r = await rpc('update_profile', { p_token: t, p_keywords: list(f.kw.value).slice(0, 50), p_exclude: list(f.ex.value),
+      p_states: [...document.querySelectorAll('#ufs input:checked')].map(i => i.value), p_min: num(f.min.value), p_max: num(f.max.value) });
+    r.ok && await r.json() ? say('✓ Perfil atualizado. Vale a partir do próximo e-mail.', true) : say('Não foi possível salvar. Verifique as palavras-chave (1 a 50).');
+  } catch { say('Sem conexão. Tente de novo.'); }
+  btn.disabled = false; btn.classList.remove('loading');
 });
 </script>
 </body></html>
