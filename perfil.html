@@ -13,6 +13,7 @@
   <div class="formcard">
    <h1>Meu perfil de busca</h1>
    <p class="who" id="who">Carregando…</p>
+   <a class="btn" id="pay" href="#" style="display:none;width:100%;margin:-6px 0 22px">Assinar agora</a>
    <form id="f" style="display:none">
     <div class="fld"><label for="kw">Palavras-chave <span class="hint">separe por vírgula</span></label><textarea id="kw" rows="3" required></textarea></div>
     <div class="fld"><label for="ex">Excluir quando contiver <span class="hint">opcional</span></label><textarea id="ex" rows="2" placeholder="ex.: bicicleta, locação"></textarea></div>
@@ -46,7 +47,12 @@ const ufNote = () => { const n = document.querySelectorAll('#ufs input:checked')
     const rows = await (await rpc('get_profile', { p_token: t })).json();
     const p = rows?.[0];
     if (!p) { who.textContent = ''; say('Cadastro não encontrado.'); return; }
-    who.textContent = `${p.name} · ${p.email} · plano ${p.plan} (${p.status === 'trial' ? 'teste até ' + new Date(p.trial_ends_at).toLocaleDateString('pt-BR') : p.status === 'canceled' ? 'cancelado' : p.status})`;
+    const st = { trial: 'teste grátis até ' + new Date(p.trial_ends_at).toLocaleDateString('pt-BR'), active: 'assinatura ativa', past_due: 'pagamento pendente', expired: 'teste encerrado', canceled: 'e-mails cancelados' }[p.status] || p.status;
+    who.textContent = `${p.name} · ${p.email} · plano ${p.plan} (${st})`;
+    if (p.checkout_url && p.status !== 'active' && p.status !== 'canceled') {
+      const pay = document.getElementById('pay'); pay.href = p.checkout_url; pay.style.display = 'flex';
+      pay.textContent = p.plan === 'essencial' ? 'Assinar o Essencial · R$ 97/mês' : 'Assinar o Profissional · R$ 197/mês';
+    }
     document.getElementById('ufs').innerHTML = UFS.map(u => `<label><input type="checkbox" value="${u}" ${p.states.includes(u) ? 'checked' : ''}><span>${u}</span></label>`).join('');
     document.getElementById('ufs').addEventListener('change', ufNote); ufNote();
     f.kw.value = p.keywords.join(', '); f.ex.value = (p.exclude_keywords || []).join(', ');
