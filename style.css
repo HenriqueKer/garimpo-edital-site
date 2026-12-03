@@ -241,7 +241,13 @@ footer .brand{color:#fff;font-size:16px}footer .brand img{width:26px;height:26px
   section{padding:80px 0}
 }
 @media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.hdr .btn.sm{padding:8px 12px;font-size:13px}.formcard{padding:24px}.feed{height:300px}}
+/* Reduced motion (e.g. Windows "Animation effects" off): keep the page alive but calm —
+   fades instead of slides, no 3D tilt, slower feed, no rising flecks. */
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .js .rv{transform:none;transition:opacity .6s ease}
+  .sieve,.sieve:hover{transform:none}
+  .track{animation-duration:110s}
+  .flecks{display:none}
+  .btn:hover,.plan:hover,.mcard:hover{transform:none}
 }

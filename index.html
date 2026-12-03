@@ -180,7 +180,7 @@
 <script>
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false; // animations stay on; CSS tones them down under prefers-reduced-motion
 const BRL = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 
 /* header */
