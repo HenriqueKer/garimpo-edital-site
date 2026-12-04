@@ -16,7 +16,7 @@
 .ufchips{display:flex;flex-wrap:wrap;gap:6px}
 .ufchips a,.ufchips span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;text-decoration:none}
 .ufchips a:hover{border-color:var(--gold-d)}.ufchips small{font-weight:500;color:var(--muted);margin-left:2px}
-.ufchips .on{background:var(--gold);border-color:var(--gold)}.ufchips .off{opacity:.38}
+.ufchips .on{background:var(--gold);border-color:var(--gold)}.ufchips .off{color:#6b7280;border-style:dashed;background:transparent}
 .nlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .nlist .mcard h3.ob{font-family:var(--body);letter-spacing:0;font-size:15px;line-height:1.42}
 .nlist .its{font-size:13px;color:var(--text);background:var(--cream);border-radius:8px;padding:6px 9px;margin:6px 0}
