@@ -23,6 +23,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.08;marg
 /* ---------- header ---------- */
 .hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s var(--ease),box-shadow .35s var(--ease),color .35s;color:#fff}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.hdr:not(.solid){background:var(--ink)}
 .hdr.solid{background:rgba(251,248,241,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line);color:var(--text)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em}
 .brand img{width:32px;height:32px;border-radius:9px}
