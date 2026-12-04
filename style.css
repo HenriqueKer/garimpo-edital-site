@@ -251,3 +251,4 @@ footer .brand{color:#fff;font-size:16px}footer .brand img{width:26px;height:26px
   .flecks{display:none}
   .btn:hover,.plan:hover,.mcard:hover{transform:none}
 }
+footer .flinks{flex-basis:100%;font-size:13px;opacity:.75;line-height:1.9}footer .flinks a{text-decoration:none}footer .flinks a:hover{text-decoration:underline}
