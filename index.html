@@ -280,6 +280,14 @@ $('#ufs').innerHTML = UFS.map((u) => `<label><input type="checkbox" name="uf" va
 const ufNote = () => { const n = $$('#ufs input:checked').length;
   $('#ufn').innerHTML = n ? `<b>${n} estado${n > 1 ? 's' : ''}</b> selecionado${n > 1 ? 's' : ''}` : 'Nenhum marcado = <b>Brasil inteiro</b>'; };
 $('#ufs').addEventListener('change', ufNote);
+/* prefill from niche pages / prospecting links: ?kw=pneu,câmara de ar&uf=MG,SP */
+{
+  const q = new URLSearchParams(location.search);
+  const kw = q.get('kw'), uf = q.get('uf');
+  if (kw) $('#keywords').value = kw.split(',').map((s) => s.trim()).filter(Boolean).join(', ');
+  if (uf) uf.toUpperCase().split(',').forEach((u) => { const i = $(`#ufs input[value="${u.trim()}"]`); if (i) i.checked = true; });
+  ufNote();
+}
 
 const f = $('#f'), err = $('#err'), btn = f.querySelector('button');
 const fail = (m) => { err.textContent = m; err.style.display = 'block'; };
