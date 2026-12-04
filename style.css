@@ -1,7 +1,7 @@
 /* Garimpo Edital — shared styles */
 :root{
   --ink:#0b1220;--ink-2:#111a2e;--ink-3:#1a2540;
-  --gold:#f5b942;--gold-l:#ffd87a;--gold-d:#d99a1b;
+  --gold:#f5b942;--gold-l:#ffd87a;--gold-d:#d99a1b;--gold-t:#8f6208;
   --cream:#fbf8f1;--paper:#ffffff;--line:#e8e2d4;--line-d:rgba(255,255,255,.09);
   --text:#141a26;--muted:#5b6475;--muted-d:rgba(233,227,211,.62);
   --green:#0f9d6b;--red:#e04a3b;--amber:#d98a12;
@@ -97,7 +97,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.08;marg
 
 /* ---------- sections ---------- */
 section{padding:110px 0;position:relative}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-bottom:14px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-t);margin-bottom:14px}
 .h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;margin-bottom:16px;max-width:760px}
 .sub{font-size:18px;color:var(--muted);max-width:640px;margin:0 0 56px}
 
@@ -106,7 +106,7 @@ section{padding:110px 0;position:relative}
 .stats .grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
 .stat{padding:34px 30px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
 .stat .n{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-.stat .n small{font-size:.5em;color:var(--gold-d);margin-left:2px}
+.stat .n small{font-size:.5em;color:var(--gold-t);margin-left:2px}
 .stat h3{font-family:var(--body);font-size:15.5px;font-weight:600;letter-spacing:0;margin:4px 0 6px}
 .stat p{margin:0;font-size:14.5px;color:var(--muted)}
 
@@ -251,4 +251,4 @@ footer .brand{color:#fff;font-size:16px}footer .brand img{width:26px;height:26px
   .flecks{display:none}
   .btn:hover,.plan:hover,.mcard:hover{transform:none}
 }
-footer .flinks{flex-basis:100%;font-size:13px;opacity:.75;line-height:1.9}footer .flinks a{text-decoration:none}footer .flinks a:hover{text-decoration:underline}
+footer .flinks{flex-basis:100%;font-size:13px;line-height:1.9}footer .flinks a{text-decoration:none}footer .flinks a:hover{text-decoration:underline}
