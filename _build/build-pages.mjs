@@ -91,6 +91,7 @@ ${body}
 <footer class="nfoot"><div class="wrap">
   <p><b>Garimpo Edital</b> · Licitações do seu ramo, toda manhã no seu e-mail. Dados públicos do <a href="https://pncp.gov.br" rel="nofollow noopener">Portal Nacional de Contratações Públicas (PNCP)</a>, Lei 14.133/2021.</p>
   <p class="muted">Lista informativa, atualizada diariamente. Confira sempre o edital oficial antes de participar.</p>
+  <p><a href="/privacidade.html">Política de privacidade</a></p>
 </div></footer>
 </body>
 </html>
